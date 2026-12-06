@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LA PANTERA">
+<meta property="og:title" content="LA PANTERA · 01.02.27">
+<meta property="og:description" content="Cuenta atrás para el Filipenses Tour 🐆">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="icon" href="img/icono.png">
+<title>LA PANTERA · 01.02.27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#0D0D10; --grafito:#16161C; --roto:#ECEBE6; --claro:#D6D5D0;
+  --blanco:#F5F4F0; --humo:#A3A3AD; --tinta:#0A0A0C;
+  --violeta:#7C3AED; --violeta2:#8B5CF6; --rosa:#F472B6; --rosa2:#EC4899;
+  --rojo:#D1121F;
+  --wide:"Archivo",system-ui,sans-serif;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  --sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--carbon);color:var(--blanco);font-family:var(--wide);overscroll-behavior:none}
+body{min-height:100svh;overflow-x:hidden}
+body.bloq{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ancho{font-stretch:125%;font-variation-settings:"wdth" 125}
+
+/* ───────── FONDO ANIMADO ───────── */
+#fondo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.camo{position:absolute;inset:-60%;background-size:720px 720px;opacity:.95;
+  animation:deriva 70s ease-in-out infinite alternate;will-change:transform}
+@keyframes deriva{
+  0%{transform:translate3d(0,0,0) rotate(-4deg) scale(1.05)}
+  50%{transform:translate3d(-9%,5%,0) rotate(2deg) scale(1.12)}
+  100%{transform:translate3d(6%,-7%,0) rotate(-1deg) scale(1.06)}}
+.foco{position:absolute;top:-30%;width:70vmax;height:140vmax;left:50%;margin-left:-35vmax;
+  transform-origin:50% 0;mix-blend-mode:screen;filter:blur(18px);will-change:transform,opacity}
+.foco.f1{background:conic-gradient(from 172deg at 50% 0,transparent 0deg,rgba(244,114,182,.32) 8deg,transparent 16deg);
+  animation:barre 9s ease-in-out infinite alternate}
+.foco.f2{background:conic-gradient(from 176deg at 50% 0,transparent 0deg,rgba(139,92,246,.30) 6deg,transparent 12deg);
+  animation:barre 12s ease-in-out -4s infinite alternate-reverse}
+@keyframes barre{0%{transform:rotate(-38deg);opacity:.25}45%{opacity:.9}100%{transform:rotate(38deg);opacity:.35}}
+.halo{position:absolute;width:90vmax;height:90vmax;border-radius:50%;left:50%;bottom:-55vmax;margin-left:-45vmax;
+  background:radial-gradient(closest-side,rgba(236,72,153,.22),rgba(124,58,237,.12) 55%,transparent);
+  animation:respira 7s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(.9);opacity:.6}to{transform:scale(1.1);opacity:1}}
+.viñeta{position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 50% 35%,rgba(13,13,16,.15),rgba(13,13,16,.7) 60%,rgba(13,13,16,.96) 100%),
+  linear-gradient(180deg,rgba(13,13,16,.55),rgba(13,13,16,.1) 30%,rgba(13,13,16,.6))}
+.grano{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  animation:grano 1s steps(6) infinite}
+@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}
+  60%{transform:translate(-2%,6%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+
+/* ───────── PANTALLA ENTRAR ───────── */
+#entrar{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,rgba(13,13,16,.35),rgba(13,13,16,.92) 70%);
+  transition:opacity 1s ease,filter 1s ease}
+#entrar.fuera{opacity:0;filter:blur(18px);pointer-events:none}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;
+  padding:7px 12px 7px 14px;border-radius:99px;color:var(--rosa);border:1px solid rgba(244,114,182,.45);
+  background:rgba(236,72,153,.08)}
+.logo{font-weight:900;font-size:clamp(38px,13vw,104px);line-height:.86;letter-spacing:-.02em;
+  text-shadow:0 0 40px rgba(124,58,237,.55),0 0 2px rgba(245,244,240,.6)}
+.firma{font-family:var(--script);font-size:clamp(40px,12vw,84px);line-height:.9;color:var(--blanco);
+  margin-top:-.15em;text-shadow:0 0 18px rgba(244,114,182,.5)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:18px 34px;border-radius:999px;font-weight:900;letter-spacing:.2em;font-size:15px;text-transform:uppercase;
+  background:var(--violeta);color:var(--blanco);box-shadow:0 10px 40px -8px rgba(124,58,237,.8),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .2s ease,background .3s,box-shadow .3s;text-decoration:none}
+.btn:active{transform:scale(.96);background:var(--rosa2);box-shadow:0 10px 40px -6px rgba(236,72,153,.9)}
+.btn.pulso::before,.btn.pulso::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--violeta2);
+  animation:onda 2.4s ease-out infinite;pointer-events:none}
+.btn.pulso::after{animation-delay:1.2s;border-color:var(--rosa)}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(1.45,1.8);opacity:0}}
+.nota{font-size:12px;color:var(--humo);letter-spacing:.08em}
+
+/* ───────── PÁGINA ───────── */
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 44px) 18px calc(120px + var(--sab));
+  opacity:0;transform:translateY(20px);transition:opacity 1.2s ease .3s,transform 1.2s ease .3s;overflow-x:clip}
+main.on{opacity:1;transform:none}
+header{text-align:center}
+header .chip{margin-bottom:18px}
+.sub{margin-top:14px;font-size:11px;letter-spacing:.34em;color:var(--humo);text-transform:uppercase;font-weight:700}
+
+section{margin-top:46px}
+.etq{font-size:11px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--humo);text-align:center;margin-bottom:16px}
+.etq b{color:var(--rosa);font-weight:800}
+
+/* contador difuminado */
+.cuenta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.celda{position:relative;padding:20px 2px 14px;text-align:center;border-radius:22px;
+  background:linear-gradient(160deg,rgba(22,22,28,.55),rgba(22,22,28,.12));
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  -webkit-mask-image:radial-gradient(120% 110% at 50% 45%,#000 52%,transparent 100%);
+          mask-image:radial-gradient(120% 110% at 50% 45%,#000 52%,transparent 100%)}
+.celda::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(160deg,rgba(139,92,246,.7),rgba(244,114,182,.15) 50%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.num{display:block;font-weight:900;font-size:clamp(28px,9.5vw,56px);line-height:1;font-variant-numeric:tabular-nums;
+  color:var(--blanco);text-shadow:0 0 22px rgba(139,92,246,.85),0 0 48px rgba(236,72,153,.35)}
+.num.cambia{animation:cambia .7s ease}
+@keyframes cambia{0%{filter:blur(8px);opacity:.2;transform:translateY(-6px) scale(1.06)}100%{filter:blur(0);opacity:1;transform:none}}
+.lbl{display:block;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.26em;color:var(--humo)}
+.frase{margin-top:18px;text-align:center;font-family:var(--script);font-size:30px;color:var(--rosa);opacity:.9;min-height:1.2em;
+  transition:opacity .8s}
+
+/* polaroids */
+.polas{position:relative;height:min(122vw,520px);perspective:900px}
+.pola{position:absolute;left:50%;top:50%;width:min(68vw,300px);padding:10px 10px 46px;background:var(--roto);
+  border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.2);
+  transform:translate(-50%,-50%) rotate(var(--r)) scale(.86);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity 1.1s,filter 1.1s;
+  filter:blur(6px)}
+.pola .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tinta)}
+.pola img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.08) saturate(.9)}
+.pola .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(124,58,237,.28),transparent 45%,rgba(236,72,153,.25));mix-blend-mode:soft-light}
+.pola figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--script);font-size:30px;color:var(--tinta)}
+.pola.act{opacity:1;filter:none;transform:translate(-50%,-50%) rotate(var(--r)) scale(1);z-index:3}
+.pola.sig{opacity:.45;transform:translate(-36%,-48%) rotate(calc(var(--r) + 9deg)) scale(.9);z-index:2}
+.pola.sale{opacity:0;transform:translate(-140%,-40%) rotate(-24deg) scale(.9);z-index:4;filter:blur(2px)}
+.puntos{display:flex;justify-content:center;gap:7px;margin-top:6px}
+.puntos i{width:6px;height:6px;border-radius:99px;background:rgba(163,163,173,.35);transition:all .4s}
+.puntos i.on{width:22px;background:var(--rosa)}
+
+/* tira editorial */
+.tira{margin:54px -40px 0;transform:rotate(-3deg);background:var(--roto);color:var(--tinta);overflow:hidden;white-space:nowrap;
+  padding:12px 0;box-shadow:0 20px 50px -20px rgba(0,0,0,.9)}
+.tira div{display:inline-block;font-weight:900;font-size:22px;letter-spacing:.02em;animation:marquesina 22s linear infinite}
+.tira span{color:var(--violeta)}
+@keyframes marquesina{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* cartel */
+.cartel{position:relative;border-radius:22px;overflow:hidden;background:var(--grafito)}
+.cartel img{width:100%;display:block;filter:grayscale(1) contrast(1.05) brightness(.92);
+  -webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+.cartel .pie{position:absolute;left:0;right:0;bottom:16px;text-align:center}
+.cartel .pie .chip{background:rgba(13,13,16,.75)}
+
+/* revelado (1 feb) */
+#revelado{display:none;text-align:center}
+#revelado.on{display:block}
+.ticket{position:relative;margin:0 -6px;border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 80px -24px rgba(124,58,237,.75),0 0 0 1px rgba(245,244,240,.12);
+  animation:flota 6s ease-in-out infinite}
+.ticket img{display:block;width:100%}
+.ticket::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 47%,rgba(244,114,182,.35) 52%,transparent 64%);
+  transform:translateX(-120%);animation:brillo 4.5s ease-in-out 2s infinite}
+@keyframes brillo{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
+.ticket.entra{animation:rasga 1.8s cubic-bezier(.7,0,.2,1) both, flota 6s ease-in-out 1.8s infinite}
+@keyframes rasga{0%{clip-path:inset(0 100% 0 0);filter:brightness(3) blur(4px)}70%{filter:brightness(1.4) blur(0)}100%{clip-path:inset(0 0 0 0);filter:none}}
+.hoy{font-weight:900;font-size:clamp(40px,13vw,74px);line-height:.9;margin:6px 0 26px;
+  text-shadow:0 0 30px rgba(236,72,153,.6)}
+.horas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.hora{padding:16px 8px;border-radius:18px;background:rgba(22,22,28,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(139,92,246,.25)}
+.hora b{display:block;font-size:30px;font-weight:900}
+.hora small{font-size:10px;letter-spacing:.26em;color:var(--humo);font-weight:800}
+.falta{margin-top:18px;font-size:13px;letter-spacing:.12em;color:var(--blanco);min-height:1.4em}
+.falta b{color:var(--rosa)}
+.lugar{margin-top:8px;font-size:12px;color:var(--humo);letter-spacing:.06em}
+.acciones{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+.fantasma{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--humo);padding:10px 16px}
+
+footer{margin-top:60px;text-align:center;font-size:12px;color:var(--humo);letter-spacing:.08em}
+footer .firma{font-size:34px;margin-top:6px}
+
+/* ───────── REPRODUCTOR ───────── */
+#player{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sab));z-index:30;max-width:536px;margin:0 auto;
+  display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:20px;
+  background:rgba(22,22,28,.72);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(245,244,240,.08);box-shadow:0 20px 50px -10px rgba(0,0,0,.8);
+  transform:translateY(160%);transition:transform .8s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#player.on{transform:none}
+.barras{display:flex;align-items:flex-end;gap:3px;height:18px;width:20px;flex:none}
+.barras i{flex:1;background:var(--rosa);border-radius:2px;height:30%;animation:eq 1s ease-in-out infinite alternate}
+.barras i:nth-child(2){animation-delay:-.4s;background:var(--violeta2)}
+.barras i:nth-child(3){animation-delay:-.7s}
+.pausa .barras i{animation-play-state:paused}
+@keyframes eq{from{height:20%}to{height:100%}}
+.tema{flex:1;min-width:0}
+.tema small{display:block;font-size:9px;letter-spacing:.3em;color:var(--rosa);font-weight:800}
+.tema b{display:block;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(245,244,240,.06)}
+.ctrl:active{background:var(--violeta)}
+.ctrl svg{width:20px;height:20px;fill:var(--blanco)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--violeta),var(--rosa))}
+
+/* ───────── DEDICATORIA ───────── */
+#dedica{position:fixed;inset:0;z-index:50;background:#050506;display:none;align-items:center;justify-content:center;
+  flex-direction:column;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+#dedica.on{display:flex}
+#dedica.vis{opacity:1}
+#ceniza{position:absolute;inset:0;width:100%;height:100%}
+.ojo-wrap{position:absolute;left:50%;top:50%;width:min(130vw,820px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);
+  opacity:0;transition:transform 3.2s cubic-bezier(.2,.8,.2,1),opacity 3.2s ease}
+.ojo-wrap.on{transform:translate(-50%,-50%) scale(1);opacity:.42}
+.ojo-wrap.final{transition:transform 1.4s cubic-bezier(.6,0,.4,1),opacity 1.4s ease;transform:translate(-50%,-50%) scale(3.2);opacity:1}
+.ojo{width:100%;height:100%;animation:gira 9s linear infinite;filter:drop-shadow(0 0 40px rgba(209,18,31,.55)) drop-shadow(0 0 90px rgba(124,58,237,.35))}
+.ojo-wrap.final .ojo{animation-duration:.5s}
+@keyframes gira{to{transform:rotate(360deg)}}
+.latido{animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}12%{transform:scale(1.035)}24%{transform:scale(1)}36%{transform:scale(1.02)}}
+.texto{position:relative;z-index:2;max-width:560px;padding:0 26px;text-align:center}
+.texto::before{content:"";position:absolute;inset:-60px -40px;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(5,5,6,.82),rgba(5,5,6,.55) 60%,transparent)}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.42em;color:var(--rosa);text-transform:uppercase;opacity:0;transition:opacity 1.6s;margin-bottom:26px}
+.kicker.on{opacity:1}
+.linea{font-weight:800;font-size:clamp(28px,8.4vw,48px);line-height:1.12;margin:.35em 0;color:var(--blanco);
+  text-shadow:0 0 24px rgba(0,0,0,.9),0 0 40px rgba(209,18,31,.45);transition:opacity 1.4s,filter 1.4s}
+.linea.atenua{opacity:.55;filter:blur(.4px)}
+.linea.script{font-family:var(--script);font-weight:400;font-size:clamp(48px,15vw,86px);color:var(--rosa);
+  text-shadow:0 0 30px rgba(236,72,153,.7),0 0 60px rgba(0,0,0,.9)}
+.linea span{display:inline-block;opacity:0;animation:letra 1.1s cubic-bezier(.2,.7,.2,1) forwards;white-space:pre}
+@keyframes letra{0%{opacity:0;filter:blur(14px);transform:translateY(10px) scale(1.25)}60%{opacity:1}100%{opacity:1;filter:blur(0);transform:none}}
+#destello{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff 0%,rgba(244,114,182,.9) 30%,rgba(209,18,31,.7) 60%,#050506 100%)}
+#destello.on{animation:destello 1.6s ease forwards}
+@keyframes destello{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+#saltar{position:absolute;bottom:calc(22px + var(--sab));right:20px;z-index:3;font-size:11px;letter-spacing:.24em;font-weight:800;
+  color:rgba(163,163,173,.5);text-transform:uppercase;padding:10px;opacity:0;transition:opacity 1s}
+#saltar.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.camo,.foco,.grano{animation:none}}
+</style>
+</head>
+<body class="bloq">
+
+<div id="fondo">
+  <div class="camo" id="camo"></div>
+  <div class="halo"></div>
+  <div class="foco f1"></div>
+  <div class="foco f2"></div>
+  <div class="viñeta"></div>
+</div>
+<div class="grano" id="grano"></div>
+
+<!-- ENTRAR -->
+<div id="entrar">
+  <span class="chip">01 · 02 · 27</span>
+  <div>
+    <div class="logo ancho">LA<br>PANTERA</div>
+    <div class="firma">Filipenses</div>
+  </div>
+  <button class="btn pulso ancho" id="btnEntrar">Entrar 🐆</button>
+  <p class="nota">🔊 sube el volumen</p>
+</div>
+
+<main id="main">
+  <header>
+    <span class="chip">Filipenses Tour · Madrid</span>
+    <h1 class="logo ancho">LA<br>PANTERA</h1>
+    <div class="firma">Filipenses</div>
+    <p class="sub">Movistar Arena · Lunes 1 Feb 2027</p>
+  </header>
+
+  <!-- CUENTA ATRÁS -->
+  <section id="cuentaSec">
+    <p class="etq">Faltan <b>✦</b></p>
+    <div class="cuenta">
+      <div class="celda"><span class="num ancho" id="d">--</span><span class="lbl">DÍAS</span></div>
+      <div class="celda"><span class="num ancho" id="h">--</span><span class="lbl">HORAS</span></div>
+      <div class="celda"><span class="num ancho" id="m">--</span><span class="lbl">MIN</span></div>
+      <div class="celda"><span class="num ancho" id="s">--</span><span class="lbl">SEG</span></div>
+    </div>
+    <p class="frase" id="frase"></p>
+  </section>
+
+  <!-- 1 FEB: ENTRADA -->
+  <section id="revelado">
+    <span class="chip">Hoy · 1 Feb 2027</span>
+    <h2 class="hoy ancho">ES HOY 🐆</h2>
+    <div class="ticket" id="ticket"><img src="img/entrada.png" alt="Entrada La Pantera · Filipenses Tour · Movistar Arena"></div>
+    <div class="horas">
+      <div class="hora"><b class="ancho">18:30</b><small>PUERTAS</small></div>
+      <div class="hora"><b class="ancho">20:00</b><small>CONCIERTO</small></div>
+    </div>
+    <p class="falta" id="falta"></p>
+    <p class="lugar">Movistar Arena · Av. Felipe II, s/n · Madrid</p>
+    <div class="acciones">
+      <a class="btn ancho" href="https://drive.google.com/file/d/1vMyUdxk3g_pntw23Lapdnwe2DJZ1xHLt/view?usp=sharing" target="_blank" rel="noopener">🎟️ Ver las entradas</a>
+      <button class="fantasma" id="btnOtraVez">↻ Ver la dedicatoria otra vez</button>
+    </div>
+  </section>
+
+  <section>
+    <p class="etq">Aura <b>✦</b> Filipenses</p>
+    <div class="polas" id="polas"></div>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <div class="tira"><div class="ancho" id="tira"></div></div>
+
+  <section>
+    <div class="cartel">
+      <img src="img/cartel.jpg" alt="Cartel Filipenses Tour 2027" loading="lazy">
+      <div class="pie"><span class="chip">Madrid · 01.02.27 · Movistar Arena</span></div>
+    </div>
+  </section>
+
+  <footer>
+    hecho con 🖤 para la peque
+    <div class="firma">la pantera bby</div>
+  </footer>
+</main>
+
+<!-- REPRODUCTOR -->
+<div id="player" class="pausa">
+  <div class="barras"><i></i><i></i><i></i></div>
+  <div class="tema"><small>SONANDO</small><b id="tema">—</b></div>
+  <button class="ctrl" id="btnPlay" aria-label="Reproducir o pausar">
+    <svg viewBox="0 0 24 24" id="icoPlay"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <button class="ctrl" id="btnSig" aria-label="Siguiente canción">
+    <svg viewBox="0 0 24 24"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z"/></svg>
+  </button>
+  <div class="prog" id="prog"></div>
+</div>
+<audio id="audio" preload="auto" playsinline></audio>
+
+<!-- DEDICATORIA -->
+<div id="dedica">
+  <canvas id="ceniza"></canvas>
+  <div class="ojo-wrap" id="ojoWrap">
+    <div class="latido">
+      <svg class="ojo" viewBox="-110 -110 220 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="iris" r="1">
+            <stop offset="0" stop-color="#ff3b3b"/>
+            <stop offset=".55" stop-color="#d1121f"/>
+            <stop offset=".9" stop-color="#7a0610"/>
+            <stop offset="1" stop-color="#2a0206"/>
+          </radialGradient>
+          <g id="tomoe">
+            <circle cx="0" cy="0" r="11.5"/>
+            <path d="M 0 -11.5 C 16 -12 27 -3 29 13 C 22 3 13 -1 2 11.5 Z"/>
+          </g>
+        </defs>
+        <circle r="104" fill="#0a0a0c"/>
+        <circle r="98" fill="url(#iris)"/>
+        <circle r="98" fill="none" stroke="#0a0a0c" stroke-width="4"/>
+        <circle r="60" fill="none" stroke="#120104" stroke-width="2.4" opacity=".85"/>
+        <circle r="20" fill="#0a0a0c"/>
+        <g fill="#0a0a0c">
+          <use href="#tomoe" transform="rotate(0) translate(0 -60) rotate(-90)"/>
+          <use href="#tomoe" transform="rotate(120) translate(0 -60) rotate(-90)"/>
+          <use href="#tomoe" transform="rotate(240) translate(0 -60) rotate(-90)"/>
+        </g>
+        <circle r="98" fill="none" stroke="#8B5CF6" stroke-width=".8" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="texto">
+    <p class="kicker" id="kicker">01 · 02 · 27 — hoy es el día</p>
+    <p class="linea" id="l1"></p>
+    <p class="linea" id="l2"></p>
+    <p class="linea script" id="l3"></p>
+  </div>
+  <button id="saltar">saltar ›</button>
+</div>
+<div id="destello"></div>
+
+<script>
+(() => {
+  /* ───────── CONFIG ───────── */
+  const DESBLOQUEO = Date.parse('2027-02-01T00:00:00+01:00'); // 00:00 hora de Madrid
+  const PUERTAS    = Date.parse('2027-02-01T18:30:00+01:00');
+  const CONCIERTO  = Date.parse('2027-02-01T20:00:00+01:00');
+  const FIN        = Date.parse('2027-02-02T00:00:00+01:00');
+
+  const CANCIONES = [
+    ['coloreame','COLOREAME'], ['especial-bb','ESPECIAL BB'], ['no-se-xq','NO SÉ XQ'],
+    ['preguntas','PREGUNTAS'], ['run-away','RUN AWAY'], ['sharingan','SHARINGAN'],
+    ['shipeo','SHIPEO'], ['se-de-ti','SÉ DE TI'], ['too','too'],
+    ['vuelve-please','VUELVE PLEASE'], ['tony-stark','TONY STARK (ft. Alea)'], ['doggy','DOGGY (ft. Quevedo)']
+  ];
+  const FOTOS = [
+    ['camo.jpg','camo season'], ['aura.jpg','aura.'], ['rosa-escenario.jpg','en directo'],
+    ['azul.jpg','01 · 02 · 27'], ['rosa.jpg','pink panther'], ['sentado.jpg','filipenses']
+  ];
+  const FRASES = ['queda menos 🖤','pista general de pie','filipenses en directo','la peque + la pantera','prepara la voz 🎤'];
+  const LINEAS = ['Que disfrutes del concierto, peque.', 'Te quiero un montón.', 'Pásalo increíble 🖤'];
+
+  /* Modo prueba: ?ahora=casi (10 s antes), ?ahora=dia (ya es 1 feb) o ?ahora=2027-01-31T23:59:50+01:00 */
+  const q = new URLSearchParams(location.search).get('ahora');
+  let desfase = 0;
+  if (q) {
+    const objetivo = q === 'casi' ? DESBLOQUEO - 10000 : q === 'dia' ? DESBLOQUEO + 3000 : Date.parse(q);
+    if (!isNaN(objetivo)) desfase = objetivo - Date.now();
+  }
+  const ahora = () => Date.now() + desfase;
+  const clave = 'pantera-dedicatoria-vista' + (q ? '-prueba' : '');
+
+  const $ = id => document.getElementById(id);
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ───────── FONDO: camuflaje + grano ───────── */
+  const camoSVG = `<svg xmlns='http://www.w3.org/2000/svg' width='720' height='720'>
+    <filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.0042' numOctaves='3' seed='23' stitchTiles='stitch'/>
+      <feColorMatrix type='matrix' values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/>
+      <feComponentTransfer>
+        <feFuncR type='discrete' tableValues='.051 .051 .051 .114 .231 .051 .227 .357 .114 .051'/>
+        <feFuncG type='discrete' tableValues='.051 .051 .051 .114 .122 .051 .227 .169 .114 .051'/>
+        <feFuncB type='discrete' tableValues='.063 .063 .063 .145 .471 .063 .267 .741 .145 .063'/>
+      </feComponentTransfer>
+    </filter>
+    <rect width='100%' height='100%' filter='url(#f)'/></svg>`;
+  $('camo').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(camoSVG)}")`;
+
+  (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const x = c.getContext('2d'), img = x.createImageData(160, 160);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.random() * 255; img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    $('grano').style.backgroundImage = `url(${c.toDataURL()})`;
+  })();
+
+  /* tira */
+  const trozo = 'LA PANTERA <span>✦</span> FILIPENSES <span>✦</span> MOVISTAR ARENA <span>✦</span> 01.02.27 <span>✦</span> ';
+  $('tira').innerHTML = trozo.repeat(6);
+
+  /* ───────── POLAROIDS ───────── */
+  const polas = $('polas'), puntos = $('puntos');
+  const rots = [-5, 4, -3, 6, -6, 3];
+  FOTOS.forEach(([src, cap], i) => {
+    const f = document.createElement('figure');
+    f.className = 'pola'; f.style.setProperty('--r', rots[i % rots.length] + 'deg');
+    f.innerHTML = `<div class="foto"><img src="img/${src}" alt="La Pantera" loading="lazy"></div><figcaption>${cap}</figcaption>`;
+    polas.appendChild(f);
+    puntos.appendChild(document.createElement('i'));
+  });
+  let pi = 0, polaTimer;
+  function pintaPolas(saliente) {
+    [...polas.children].forEach((el, i) => {
+      el.classList.toggle('act', i === pi);
+      el.classList.toggle('sig', i === (pi + 1) % FOTOS.length);
+      el.classList.toggle('sale', i === saliente);
+    });
+    [...puntos.children].forEach((el, i) => el.classList.toggle('on', i === pi));
+  }
+  function siguientePola() {
+    const ant = pi; pi = (pi + 1) % FOTOS.length; pintaPolas(ant);
+    setTimeout(() => polas.children[ant].classList.remove('sale'), 1100);
+  }
+  function arrancaPolas() { clearInterval(polaTimer); polaTimer = setInterval(siguientePola, 4200); }
+  polas.addEventListener('click', () => { siguientePola(); arrancaPolas(); });
+  pintaPolas(-1);
+
+  /* ───────── MÚSICA ALEATORIA ───────── */
+  const audio = $('audio');
+  let cola = [], actual = null;
+  function baraja(excluir) {
+    const a = CANCIONES.filter(c => c[0] !== excluir);
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function toca(cancion) {
+    actual = cancion;
+    audio.src = `music/${cancion[0]}.mp3`;
+    $('tema').textContent = cancion[1];
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: cancion[1], artist: 'La Pantera', album: 'Filipenses',
+        artwork: [{ src: 'img/icono.png', sizes: '512x512', type: 'image/png' }]
+      });
+    }
+    return audio.play().catch(() => {});
+  }
+  function siguiente() {
+    if (!cola.length) cola = baraja(actual && actual[0]);
+    toca(cola.shift());
+  }
+  audio.addEventListener('ended', siguiente);
+  audio.addEventListener('error', () => setTimeout(siguiente, 400));
+  audio.addEventListener('play', () => { $('player').classList.remove('pausa'); $('icoPlay').innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'; });
+  audio.addEventListener('pause', () => { $('player').classList.add('pausa'); $('icoPlay').innerHTML = '<path d="M8 5v14l11-7z"/>'; });
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) $('prog').style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
+  $('btnPlay').addEventListener('click', () => audio.paused ? audio.play().catch(() => {}) : audio.pause());
+  $('btnSig').addEventListener('click', siguiente);
+  if ('mediaSession' in navigator) {
+    try { navigator.mediaSession.setActionHandler('nexttrack', siguiente); } catch (e) {}
+  }
+
+  /* ───────── CUENTA ATRÁS ───────── */
+  const dos = n => String(n).padStart(2, '0');
+  const previo = {};
+  function pon(id, val) {
+    if (previo[id] === val) return;
+    previo[id] = val;
+    const el = $(id); el.textContent = val;
+    el.classList.remove('cambia'); void el.offsetWidth; el.classList.add('cambia');
+  }
+  let fi = 0;
+  function rotaFrase() {
+    const el = $('frase'); el.style.opacity = 0;
+    setTimeout(() => { el.textContent = FRASES[fi++ % FRASES.length]; el.style.opacity = .9; }, 800);
+  }
+  rotaFrase(); setInterval(rotaFrase, 6000);
+
+  function falta(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    return (h ? h + 'h ' : '') + dos(m) + 'm ' + dos(s) + 's';
+  }
+
+  let dentro = false, dedicando = false, revelado = false;
+
+  function tic() {
+    const n = ahora();
+    if (n < DESBLOQUEO) {
+      const t = Math.floor((DESBLOQUEO - n) / 1000);
+      pon('d', dos(Math.floor(t / 86400)));
+      pon('h', dos(Math.floor(t % 86400 / 3600)));
+      pon('m', dos(Math.floor(t % 3600 / 60)));
+      pon('s', dos(t % 60));
+    } else {
+      if (dentro && !revelado && !dedicando) {
+        if (localStorage.getItem(clave)) muestraRevelado(false); else dedicatoria();
+      }
+      const f = $('falta');
+      if (n < PUERTAS) f.innerHTML = `Abren puertas en <b>${falta(PUERTAS - n)}</b>`;
+      else if (n < CONCIERTO) f.innerHTML = `Empieza en <b>${falta(CONCIERTO - n)}</b> 🔥`;
+      else if (n < FIN) f.innerHTML = `<b>ES AHORA</b> — a darlo todo 🐆`;
+      else f.innerHTML = `01 · 02 · 27 — <b>para siempre</b> 🖤`;
+    }
+  }
+
+  function muestraRevelado(animar) {
+    revelado = true;
+    $('cuentaSec').style.display = 'none';
+    $('revelado').classList.add('on');
+    const t = $('ticket');
+    if (animar) { t.classList.remove('entra'); void t.offsetWidth; t.classList.add('entra'); }
+  }
+
+  /* ───────── DEDICATORIA ───────── */
+  let saltado = false;
+  const cenizaCtl = (() => {
+    const cv = $('ceniza'), cx = cv.getContext('2d');
+    let ps = [], raf = 0, W = 0, H = 0;
+    function tam() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; }
+    function nueva(y) {
+      const roja = Math.random() < .35;
+      return { x: Math.random() * W, y: y ?? H + 10, r: (Math.random() * 2.2 + .6) * (devicePixelRatio || 1),
+        vy: -(Math.random() * .6 + .25), vx: (Math.random() - .5) * .3, a: Math.random() * .6 + .2,
+        c: roja ? '209,18,31' : (Math.random() < .3 ? '139,92,246' : '163,163,173'), w: Math.random() * 6.28 };
+    }
+    function paso() {
+      cx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.w += .02; p.x += p.vx + Math.sin(p.w) * .3; p.y += p.vy;
+        if (p.y < -10) Object.assign(p, nueva());
+        cx.beginPath(); cx.fillStyle = `rgba(${p.c},${p.a})`; cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+      }
+      raf = requestAnimationFrame(paso);
+    }
+    return {
+      on() { tam(); ps = Array.from({ length: 70 }, () => nueva(Math.random() * H)); cancelAnimationFrame(raf); paso(); addEventListener('resize', tam); },
+      off() { cancelAnimationFrame(raf); removeEventListener('resize', tam); }
+    };
+  })();
+
+  async function escribe(el, texto) {
+    el.innerHTML = '';
+    const letras = Array.from(texto);
+    letras.forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.textContent = ch; s.style.animationDelay = (i * 95) + 'ms';
+      el.appendChild(s);
+    });
+    await pausa(letras.length * 95 + 900);
+  }
+  async function pausa(ms) {
+    const fin = Date.now() + ms;
+    while (Date.now() < fin) { if (saltado) throw 'saltar'; await espera(100); }
+  }
+
+  async function dedicatoria() {
+    if (dedicando) return;
+    dedicando = true; saltado = false;
+    document.body.classList.add('bloq');
+    const D = $('dedica'), ow = $('ojoWrap');
+    ['l1', 'l2', 'l3'].forEach(id => { $(id).innerHTML = ''; $(id).classList.remove('atenua'); });
+    $('kicker').classList.remove('on'); ow.className = 'ojo-wrap'; $('saltar').classList.remove('on');
+    D.classList.add('on'); void D.offsetWidth; D.classList.add('vis');
+    cenizaCtl.on();
+    toca(['sharingan', 'SHARINGAN']); cola = baraja('sharingan');
+    setTimeout(() => $('saltar').classList.add('on'), 4000);
+    try {
+      await pausa(700);  ow.classList.add('on');
+      await pausa(2600); $('kicker').classList.add('on');
+      await pausa(1600); await escribe($('l1'), LINEAS[0]);
+      await pausa(1200); $('l1').classList.add('atenua'); await escribe($('l2'), LINEAS[1]);
+      await pausa(1400); $('l2').classList.add('atenua'); await escribe($('l3'), LINEAS[2]);
+      await pausa(2800);
+      ow.classList.add('final');
+      await pausa(1100);
+    } catch (e) { /* saltado */ }
+    $('destello').classList.remove('on'); void $('destello').offsetWidth; $('destello').classList.add('on');
+    await espera(380);
+    D.classList.remove('vis');
+    localStorage.setItem(clave, '1');
+    muestraRevelado(true);
+    scrollTo({ top: 0 });
+    document.body.classList.remove('bloq');
+    await espera(1200);
+    D.classList.remove('on'); cenizaCtl.off();
+    dedicando = false;
+  }
+  $('saltar').addEventListener('click', () => { saltado = true; });
+  $('btnOtraVez').addEventListener('click', dedicatoria);
+
+  /* ───────── ENTRAR ───────── */
+  $('btnEntrar').addEventListener('click', () => {
+    dentro = true;
+    $('entrar').classList.add('fuera');
+    $('main').classList.add('on');
+    $('player').classList.add('on');
+    document.body.classList.remove('bloq');
+    arrancaPolas();
+    if (ahora() >= DESBLOQUEO && !localStorage.getItem(clave)) dedicatoria();
+    else { cola = baraja(); siguiente(); }
+    setTimeout(() => $('entrar').remove(), 1200);
+  });
+
+  tic(); setInterval(tic, 250);
+})();
+</script>
+</body>
+</html>
